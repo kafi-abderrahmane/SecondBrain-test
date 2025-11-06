@@ -15,7 +15,12 @@ export default function HomeContent() {
     queryFn: () => fetchUsers(paramsObject),
     placeholderData: (previousData) => previousData,
   });
-
+  if (error)
+    return (
+      <div className="flex h-screen flex-col items-center justify-center w-full p-4">
+        <p className=" text-red-500">Error loading users</p>
+      </div>
+    );
   return (
     <div className="flex min-h-screen flex-col items-center gap-4 w-full p-4">
       <DataTable data={data} loading={isLoading} />
