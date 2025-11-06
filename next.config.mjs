@@ -4,7 +4,14 @@ const nextConfig = {
     API_URL: process.env.API_URL,
   },
   images: {
-    domains: ["randomuser.me"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "randomuser.me",
+        port: "",
+        pathname: "/**",
+      },
+    ],
   },
 };
 
