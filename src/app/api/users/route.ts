@@ -15,12 +15,10 @@ export async function GET(req: NextRequest) {
   let users = data.results;
 
   if (q) {
-    users = users.filter(
-      (u: User) =>
-        u.name.first.toLowerCase().includes(q) ||
-        u.name.last.toLowerCase().includes(q) ||
-        u.email.toLowerCase().includes(q)
-    );
+    users = users.filter((u: User) => {
+      const fullName = `${u.name.first} ${u.name.last}`.toLowerCase();
+      return fullName.includes(q) || u.email.toLowerCase().includes(q);
+    });
   }
 
   // Pagination
